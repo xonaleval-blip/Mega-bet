@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Ставки МегаФон</title>
     <style>
         :root {
@@ -34,51 +34,53 @@
         header {
             background: linear-gradient(135deg, var(--mf-green) 0%, #008c41 100%);
             color: white;
-            padding: 20px 0;
+            padding: calc(16px + env(safe-area-inset-top)) 0 16px 0;
             box-shadow: 0 4px 12px rgba(0, 185, 86, 0.2);
-            margin-bottom: 30px;
+            margin-bottom: 24px;
         }
 
         .container {
             max-width: 900px;
             margin: 0 auto;
-            padding: 0 20px;
+            padding: 0 16px;
         }
 
         .header-content {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .logo {
-            font-size: 26px;
+            font-size: 22px;
             font-weight: 800;
             letter-spacing: -0.5px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
 
         .logo-badge {
             background-color: var(--mf-purple);
             color: white;
-            font-size: 12px;
-            padding: 4px 10px;
+            font-size: 11px;
+            padding: 3px 8px;
             border-radius: 20px;
             text-transform: uppercase;
             font-weight: 700;
-            letter-spacing: 0.5px;
         }
 
         .live-indicator {
             display: flex;
             align-items: center;
             gap: 6px;
-            font-size: 13px;
+            font-size: 12px;
             background: rgba(255, 255, 255, 0.2);
-            padding: 5px 12px;
+            padding: 4px 10px;
             border-radius: 20px;
+            white-space: nowrap;
         }
 
         .live-dot {
@@ -96,9 +98,9 @@
         }
 
         .section-title {
-            font-size: 20px;
+            font-size: 19px;
             font-weight: 700;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             color: var(--text-main);
             display: flex;
             align-items: center;
@@ -108,9 +110,9 @@
         .card {
             background: var(--card-bg);
             border-radius: 16px;
-            padding: 24px;
+            padding: 20px;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-            margin-bottom: 24px;
+            margin-bottom: 20px;
             border: 1px solid var(--border-color);
         }
 
@@ -143,9 +145,10 @@
             padding: 12px 14px;
             border: 1.5px solid var(--border-color);
             border-radius: 10px;
-            font-size: 15px;
+            font-size: 16px;
             transition: border-color 0.2s;
             outline: none;
+            width: 100%;
         }
 
         input:focus {
@@ -175,30 +178,21 @@
             color: white;
         }
 
-        .btn-primary:hover:not(:disabled) {
-            background-color: var(--mf-green-hover);
-            transform: translateY(-1px);
-        }
-
         .btn-purple {
             background-color: var(--mf-purple);
             color: white;
-        }
-
-        .btn-purple:hover:not(:disabled) {
-            background-color: #5b1368;
         }
 
         .event-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            margin-bottom: 20px;
-            gap: 15px;
+            margin-bottom: 16px;
+            gap: 12px;
         }
 
         .event-title {
-            font-size: 20px;
+            font-size: 18px;
             font-weight: 700;
         }
 
@@ -208,42 +202,29 @@
             color: #ff4d4f;
             cursor: pointer;
             font-size: 13px;
-            opacity: 0.7;
-        }
-
-        .delete-event:hover {
-            opacity: 1;
-            text-decoration: underline;
         }
 
         .odds-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 16px;
-            margin-bottom: 20px;
+            gap: 12px;
+            margin-bottom: 16px;
         }
 
         .odd-btn {
             background: var(--bg-color);
             border: 2px solid transparent;
             border-radius: 12px;
-            padding: 16px;
+            padding: 14px;
             cursor: pointer;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: all 0.2s;
-        }
-
-        .odd-btn:hover {
-            border-color: var(--mf-green);
-            background: #eefaf3;
         }
 
         .odd-btn.selected {
             border-color: var(--mf-green);
             background: #e6f8ee;
-            box-shadow: 0 4px 12px rgba(0, 185, 86, 0.15);
         }
 
         .odd-label {
@@ -254,19 +235,19 @@
         .odd-value {
             background: var(--mf-purple);
             color: white;
-            padding: 4px 12px;
+            padding: 4px 10px;
             border-radius: 8px;
             font-weight: 700;
-            font-size: 16px;
+            font-size: 15px;
         }
 
         .bet-slip {
             background: var(--mf-purple-light);
             border-radius: 12px;
-            padding: 20px;
+            padding: 16px;
             display: grid;
             grid-template-columns: 1.5fr 1fr 1.5fr auto;
-            gap: 15px;
+            gap: 12px;
             align-items: center;
         }
 
@@ -278,7 +259,7 @@
 
         .payout-box {
             background: white;
-            padding: 10px 16px;
+            padding: 10px 14px;
             border-radius: 10px;
             border: 1px dashed var(--mf-purple);
         }
@@ -297,25 +278,19 @@
         .bets-list {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
         }
 
         .bet-item {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 12px;
-            padding: 16px 20px;
+            padding: 14px 16px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 12px;
-            animation: fadeIn 0.3s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-5px); }
-            to { opacity: 1; transform: translateY(0); }
+            gap: 10px;
         }
 
         .bet-user {
@@ -325,7 +300,7 @@
         }
 
         .bet-event-name {
-            font-size: 14px;
+            font-size: 13px;
             color: var(--text-muted);
         }
 
@@ -333,7 +308,7 @@
             display: inline-block;
             padding: 2px 8px;
             border-radius: 6px;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 600;
             background: #e6f8ee;
             color: var(--mf-green);
@@ -345,7 +320,7 @@
         }
 
         .bet-stake {
-            font-size: 14px;
+            font-size: 13px;
             color: var(--text-muted);
         }
 
@@ -358,7 +333,7 @@
         .empty-state {
             text-align: center;
             color: var(--text-muted);
-            padding: 30px;
+            padding: 24px;
             font-size: 15px;
         }
     </style>
@@ -404,7 +379,7 @@
         <div class="card empty-state">Загрузка событий...</div>
     </div>
 
-    <div class="section-title" style="margin-top: 40px;">📋 Общая лента ставок</div>
+    <div class="section-title" style="margin-top: 32px;">📋 Общая лента ставок</div>
     <div id="betsContainer" class="bets-list">
         <div class="card empty-state">Загрузка ставок...</div>
     </div>
@@ -417,31 +392,35 @@
 
     const headers = {
         'apikey': SUPABASE_KEY,
-        'Authorization': `Bearer ${SUPABASE_KEY}`,
-        'Content-Type': 'application/json'
+        'Authorization': 'Bearer ' + SUPABASE_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=representation'
     };
 
-    let events = [];
-    let bets = [];
+    let events = new Array();
+    let bets = new Array();
     let selectedOutcomes = {};
     let lastHash = '';
 
-    // Прямые сверхбыстрые запросы без сторонних библиотек
     async function loadData() {
         try {
             const [evRes, betRes] = await Promise.all([
-                fetch(`${SUPABASE_URL}/rest/v1/events?select=*&order=created_at.desc`, { headers }),
-                fetch(`${SUPABASE_URL}/rest/v1/bets?select=*&order=created_at.desc`, { headers })
+                fetch(SUPABASE_URL + '/rest/v1/events?select=*&order=created_at.desc', { headers }),
+                fetch(SUPABASE_URL + '/rest/v1/bets?select=*&order=created_at.desc', { headers })
             ]);
 
-            if (!evRes.ok || !betRes.ok) {
-                throw new Error('Ошибка ответа от базы данных');
+            if (!evRes.ok) {
+                const errText = await evRes.text();
+                throw new Error('Код ' + evRes.status + ': ' + errText);
+            }
+            if (!betRes.ok) {
+                const errText = await betRes.text();
+                throw new Error('Код ' + betRes.status + ': ' + errText);
             }
 
             const newEvents = await evRes.json();
             const newBets = await betRes.json();
 
-            // Перерисовываем экран только если в базе реально появились новые данные
             const currentHash = JSON.stringify({ newEvents, newBets });
             if (currentHash !== lastHash) {
                 lastHash = currentHash;
@@ -453,7 +432,7 @@
         } catch (err) {
             if (!lastHash) {
                 document.getElementById('eventsContainer').innerHTML = 
-                    `<div class="card empty-state" style="color:red;">Не удалось подключиться к базе: ${escapeHtml(err.message)}</div>`;
+                    '<div class="card empty-state" style="color:red;">Ошибка базы: ' + escapeHtml(err.message) + '</div>';
             }
         }
     }
@@ -463,8 +442,8 @@
         const savedInputs = {};
         events.forEach(ev => {
             savedInputs[ev.id] = {
-                user: document.getElementById(`user-${ev.id}`)?.value || '',
-                amount: document.getElementById(`amount-${ev.id}`)?.value || ''
+                user: document.getElementById('user-' + ev.id)?.value || '',
+                amount: document.getElementById('amount-' + ev.id)?.value || ''
             };
         });
 
@@ -532,8 +511,8 @@
         const event = events.find(e => e.id === eventId);
         if (!event) return;
 
-        const amountInput = document.getElementById(`amount-${eventId}`);
-        const winDisplay = document.getElementById(`win-${eventId}`);
+        const amountInput = document.getElementById('amount-' + eventId);
+        const winDisplay = document.getElementById('win-' + eventId);
         
         const amount = parseFloat(amountInput.value);
         const choice = selectedOutcomes[eventId];
@@ -541,17 +520,17 @@
 
         if (!isNaN(amount) && amount > 0) {
             const win = (amount * odd).toFixed(2);
-            winDisplay.textContent = `${win} ₽`;
+            winDisplay.textContent = win + ' ₽';
         } else {
-            winDisplay.textContent = `0 ₽`;
+            winDisplay.textContent = '0 ₽';
         }
     }
 
     async function placeBet(eventId) {
         const event = events.find(e => e.id === eventId);
-        const userInput = document.getElementById(`user-${eventId}`);
-        const amountInput = document.getElementById(`amount-${eventId}`);
-        const btn = document.getElementById(`btn-${eventId}`);
+        const userInput = document.getElementById('user-' + eventId);
+        const amountInput = document.getElementById('amount-' + eventId);
+        const btn = document.getElementById('btn-' + eventId);
 
         const userName = userInput.value.trim();
         const amount = parseFloat(amountInput.value);
@@ -577,7 +556,7 @@
         btn.textContent = 'Отправка...';
 
         try {
-            const res = await fetch(`${SUPABASE_URL}/rest/v1/bets`, {
+            const res = await fetch(SUPABASE_URL + '/rest/v1/bets', {
                 method: 'POST',
                 headers,
                 body: JSON.stringify({
@@ -590,7 +569,10 @@
                 })
             });
 
-            if (!res.ok) throw new Error('Не удалось сохранить ставку');
+            if (!res.ok) {
+                const errText = await res.text();
+                throw new Error('Код ' + res.status + ': ' + errText);
+            }
 
             userInput.value = '';
             amountInput.value = '';
@@ -615,7 +597,9 @@
 
         bets.forEach(bet => {
             const date = new Date(bet.created_at);
-            const timeStr = date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            const hours = String(date.getHours()).padStart(2, '0');
+            const minutes = String(date.getMinutes()).padStart(2, '0');
+            const timeStr = hours + ':' + minutes;
 
             const item = document.createElement('div');
             item.className = 'bet-item';
@@ -650,7 +634,7 @@
         btn.textContent = 'Создание...';
 
         try {
-            const res = await fetch(`${SUPABASE_URL}/rest/v1/events`, {
+            const res = await fetch(SUPABASE_URL + '/rest/v1/events', {
                 method: 'POST',
                 headers,
                 body: JSON.stringify({
@@ -660,7 +644,10 @@
                 })
             });
 
-            if (!res.ok) throw new Error('Не удалось создать событие');
+            if (!res.ok) {
+                const errText = await res.text();
+                throw new Error('Код ' + res.status + ': ' + errText);
+            }
 
             this.reset();
             await loadData();
@@ -674,7 +661,7 @@
 
     async function deleteEvent(eventId) {
         if (confirm('Удалить это событие для всех участников?')) {
-            await fetch(`${SUPABASE_URL}/rest/v1/events?id=eq.${eventId}`, {
+            await fetch(SUPABASE_URL + '/rest/v1/events?id=eq.' + eventId, {
                 method: 'DELETE',
                 headers
             });
@@ -688,7 +675,6 @@
         return div.innerHTML;
     }
 
-    // Первая загрузка и фоновое автообновление каждые 3 секунды
     loadData();
     setInterval(loadData, 3000);
 </script>

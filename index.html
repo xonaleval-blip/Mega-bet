@@ -49,7 +49,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             flex-wrap: wrap;
         }
 
@@ -70,6 +70,36 @@
             border-radius: 20px;
             text-transform: uppercase;
             font-weight: 700;
+        }
+
+        /* Навигация между разделами */
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.15);
+            padding: 4px;
+            border-radius: 12px;
+            margin-top: 14px;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.85);
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .nav-tab.active {
+            background: #ffffff;
+            color: var(--mf-green);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
         }
 
         .live-indicator {
@@ -123,8 +153,20 @@
             align-items: end;
         }
 
+        .add-ad-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .ad-form-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 12px;
+        }
+
         @media (max-width: 768px) {
-            .add-event-form {
+            .add-event-form, .ad-form-row {
                 grid-template-columns: 1fr;
             }
         }
@@ -141,7 +183,7 @@
             color: var(--text-muted);
         }
 
-        input {
+        input, textarea {
             padding: 12px 14px;
             border: 1.5px solid var(--border-color);
             border-radius: 10px;
@@ -149,9 +191,15 @@
             transition: border-color 0.2s;
             outline: none;
             width: 100%;
+            font-family: inherit;
         }
 
-        input:focus {
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        input:focus, textarea:focus {
             border-color: var(--mf-green);
         }
 
@@ -202,6 +250,7 @@
             color: #ff4d4f;
             cursor: pointer;
             font-size: 13px;
+            white-space: nowrap;
         }
 
         .odds-grid {
@@ -330,64 +379,159 @@
             color: var(--mf-green);
         }
 
+        /* Карточки объявлений */
+        .ad-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .ad-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .ad-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .ad-price-badge {
+            background: #e6f8ee;
+            color: var(--mf-green);
+            font-weight: 800;
+            font-size: 16px;
+            padding: 5px 12px;
+            border-radius: 10px;
+            white-space: nowrap;
+        }
+
+        .ad-desc {
+            font-size: 15px;
+            color: #333;
+            white-space: pre-wrap;
+            margin-bottom: 14px;
+        }
+
+        .ad-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            padding-top: 10px;
+        }
+
         .empty-state {
             text-align: center;
             color: var(--text-muted);
             padding: 24px;
             font-size: 15px;
         }
+
+        .hidden {
+            display: none !important;
+        }
     </style>
 </head>
 <body>
 
 <header>
-    <div class="container header-content">
-        <div class="logo">
-            <span>Ставки МегаФон</span>
-            <span class="logo-badge">Live</span>
+    <div class="container">
+        <div class="header-content">
+            <div class="logo">
+                <span>Ставки МегаФон</span>
+                <span class="logo-badge">Live</span>
+            </div>
+            <div class="live-indicator">
+                <div class="live-dot"></div>
+                <span>Общий эфир</span>
+            </div>
         </div>
-        <div class="live-indicator">
-            <div class="live-dot"></div>
-            <span>Общий эфир</span>
+        <!-- Кнопки переключения страниц -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" id="tab-bets" onclick="switchPage('bets')">🔥 Ставки</button>
+            <button class="nav-tab" id="tab-ads" onclick="switchPage('ads')">📢 Объявления</button>
         </div>
     </div>
 </header>
 
 <div class="container">
 
-    <div class="section-title">➕ Добавить новое событие</div>
-    <div class="card">
-        <form id="newEventForm" class="add-event-form">
-            <div class="form-group">
-                <label>Название события</label>
-                <input type="text" id="eventName" placeholder="Например: Закроем ли план в пятницу?" required>
-            </div>
-            <div class="form-group">
-                <label>Кэф на «Да»</label>
-                <input type="number" id="oddYes" step="0.01" min="1.01" placeholder="2.10" required>
-            </div>
-            <div class="form-group">
-                <label>Кэф на «Нет»</label>
-                <input type="number" id="oddNo" step="0.01" min="1.01" placeholder="1.53" required>
-            </div>
-            <button type="submit" id="createEventBtn" class="btn btn-purple">Создать</button>
-        </form>
+    <!-- СТРАНИЦА 1: СТАВКИ -->
+    <div id="page-bets">
+        <div class="section-title">➕ Добавить новое событие</div>
+        <div class="card">
+            <form id="newEventForm" class="add-event-form">
+                <div class="form-group">
+                    <label>Название события</label>
+                    <input type="text" id="eventName" placeholder="Например: Закроем ли план в пятницу?" required>
+                </div>
+                <div class="form-group">
+                    <label>Кэф на «Да»</label>
+                    <input type="number" id="oddYes" step="0.01" min="1.01" placeholder="2.10" required>
+                </div>
+                <div class="form-group">
+                    <label>Кэф на «Нет»</label>
+                    <input type="number" id="oddNo" step="0.01" min="1.01" placeholder="1.53" required>
+                </div>
+                <button type="submit" id="createEventBtn" class="btn btn-purple">Создать</button>
+            </form>
+        </div>
+
+        <div class="section-title">🔥 Активные события</div>
+        <div id="eventsContainer">
+            <div class="card empty-state">Загрузка событий...</div>
+        </div>
+
+        <div class="section-title" style="margin-top: 32px;">📋 Общая лента ставок</div>
+        <div id="betsContainer" class="bets-list">
+            <div class="card empty-state">Загрузка ставок...</div>
+        </div>
     </div>
 
-    <div class="section-title">🔥 Активные события</div>
-    <div id="eventsContainer">
-        <div class="card empty-state">Загрузка событий...</div>
-    </div>
+    <!-- СТРАНИЦА 2: ОБЪЯВЛЕНИЯ -->
+    <div id="page-ads" class="hidden">
+        <div class="section-title">📝 Разместить объявление</div>
+        <div class="card">
+            <form id="newAdForm" class="add-ad-form">
+                <div class="ad-form-row">
+                    <div class="form-group">
+                        <label>Наименование (товар или услуга)</label>
+                        <input type="text" id="adTitle" placeholder="Например: Продам iPhone 15 или Починю ноутбук" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Стоимость</label>
+                        <input type="text" id="adPrice" placeholder="Например: 5000 ₽ или Договорная" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Описание и контакты</label>
+                    <textarea id="adDesc" placeholder="Опишите подробности, состояние и как с вами связаться (телеграм, телефон, кабинет)..." required></textarea>
+                </div>
+                <button type="submit" id="createAdBtn" class="btn btn-primary">Опубликовать объявление</button>
+            </form>
+        </div>
 
-    <div class="section-title" style="margin-top: 32px;">📋 Общая лента ставок</div>
-    <div id="betsContainer" class="bets-list">
-        <div class="card empty-state">Загрузка ставок...</div>
+        <div class="section-title">🛍️ Доска объявлений</div>
+        <div id="adsContainer">
+            <div class="card empty-state">Загрузка объявлений...</div>
+        </div>
     </div>
 
 </div>
 
 <script>
     const SUPABASE_URL = 'https://nnlhdteixogkjwshfdmw.supabase.co';
+    const API_URL = SUPABASE_URL.replace(/\/+$/, '');
     const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ubGhkdGVpeG9na2p3c2hmZG13Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5OTkxMzYsImV4cCI6MjExMTU3NTEzNn0.5ZSAPcVp4d-pWr9oAQ_DgCvKU-HX802-W2f7wKsLfLQ';
 
     const headers = {
@@ -399,14 +543,36 @@
 
     let events = new Array();
     let bets = new Array();
+    let ads = new Array();
     let selectedOutcomes = {};
     let lastHash = '';
 
+    // Переключение страниц
+    function switchPage(page) {
+        const pageBets = document.getElementById('page-bets');
+        const pageAds = document.getElementById('page-ads');
+        const tabBets = document.getElementById('tab-bets');
+        const tabAds = document.getElementById('tab-ads');
+
+        if (page === 'ads') {
+            pageBets.classList.add('hidden');
+            pageAds.classList.remove('hidden');
+            tabBets.classList.remove('active');
+            tabAds.classList.add('active');
+        } else {
+            pageAds.classList.add('hidden');
+            pageBets.classList.remove('hidden');
+            tabAds.classList.remove('active');
+            tabBets.classList.add('active');
+        }
+    }
+
     async function loadData() {
         try {
-            const [evRes, betRes] = await Promise.all([
-                fetch(SUPABASE_URL + '/rest/v1/events?select=*&order=created_at.desc', { headers }),
-                fetch(SUPABASE_URL + '/rest/v1/bets?select=*&order=created_at.desc', { headers })
+            const [evRes, betRes, adsRes] = await Promise.all([
+                fetch(API_URL + '/rest/v1/events?select=*&order=created_at.desc', { headers }),
+                fetch(API_URL + '/rest/v1/bets?select=*&order=created_at.desc', { headers }),
+                fetch(API_URL + '/rest/v1/ads?select=*&order=created_at.desc', { headers })
             ]);
 
             if (!evRes.ok) {
@@ -420,14 +586,17 @@
 
             const newEvents = await evRes.json();
             const newBets = await betRes.json();
+            const newAds = adsRes.ok ? await adsRes.json() : new Array();
 
-            const currentHash = JSON.stringify({ newEvents, newBets });
+            const currentHash = JSON.stringify({ newEvents, newBets, newAds, adsOk: adsRes.ok });
             if (currentHash !== lastHash) {
                 lastHash = currentHash;
                 events = newEvents;
                 bets = newBets;
+                ads = newAds;
                 renderEvents();
                 renderBets();
+                renderAds(adsRes.ok);
             }
         } catch (err) {
             if (!lastHash) {
@@ -437,6 +606,7 @@
         }
     }
 
+    // --- ЛОГИКА СТАВОК ---
     function renderEvents() {
         const container = document.getElementById('eventsContainer');
         const savedInputs = {};
@@ -556,7 +726,7 @@
         btn.textContent = 'Отправка...';
 
         try {
-            const res = await fetch(SUPABASE_URL + '/rest/v1/bets', {
+            const res = await fetch(API_URL + '/rest/v1/bets', {
                 method: 'POST',
                 headers,
                 body: JSON.stringify({
@@ -596,11 +766,7 @@
         }
 
         bets.forEach(bet => {
-            const date = new Date(bet.created_at);
-            const hours = String(date.getHours()).padStart(2, '0');
-            const minutes = String(date.getMinutes()).padStart(2, '0');
-            const timeStr = hours + ':' + minutes;
-
+            const timeStr = formatTime(bet.created_at);
             const item = document.createElement('div');
             item.className = 'bet-item';
             item.innerHTML = `
@@ -634,7 +800,7 @@
         btn.textContent = 'Создание...';
 
         try {
-            const res = await fetch(SUPABASE_URL + '/rest/v1/events', {
+            const res = await fetch(API_URL + '/rest/v1/events', {
                 method: 'POST',
                 headers,
                 body: JSON.stringify({
@@ -661,12 +827,110 @@
 
     async function deleteEvent(eventId) {
         if (confirm('Удалить это событие для всех участников?')) {
-            await fetch(SUPABASE_URL + '/rest/v1/events?id=eq.' + eventId, {
+            await fetch(API_URL + '/rest/v1/events?id=eq.' + eventId, {
                 method: 'DELETE',
                 headers
             });
             await loadData();
         }
+    }
+
+    // --- ЛОГИКА ОБЪЯВЛЕНИЙ ---
+    function renderAds(isTableReady) {
+        const container = document.getElementById('adsContainer');
+        container.innerHTML = '';
+
+        if (!isTableReady) {
+            container.innerHTML = '<div class="card empty-state" style="color:#d97706;">Таблица <b>ads</b> еще не создана в Supabase. Выполните SQL-запрос для объявлений!</div>';
+            return;
+        }
+
+        if (ads.length === 0) {
+            container.innerHTML = '<div class="card empty-state">Объявлений пока нет. Разместите первое выше!</div>';
+            return;
+        }
+
+        ads.forEach(ad => {
+            const timeStr = formatDateTime(ad.created_at);
+            const card = document.createElement('div');
+            card.className = 'ad-card';
+            card.innerHTML = `
+                <div class="ad-top">
+                    <div class="ad-title">${escapeHtml(ad.title)}</div>
+                    <div class="ad-price-badge">${escapeHtml(ad.price)}</div>
+                </div>
+                <div class="ad-desc">${escapeHtml(ad.description)}</div>
+                <div class="ad-footer">
+                    <span>Опубликовано: ${timeStr}</span>
+                    <button class="delete-event" onclick="deleteAd(${ad.id})">Удалить</button>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    document.getElementById('newAdForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const title = document.getElementById('adTitle').value.trim();
+        const price = document.getElementById('adPrice').value.trim();
+        const description = document.getElementById('adDesc').value.trim();
+        const btn = document.getElementById('createAdBtn');
+
+        if (!title || !price || !description) return;
+
+        btn.disabled = true;
+        btn.textContent = 'Публикация...';
+
+        try {
+            const res = await fetch(API_URL + '/rest/v1/ads', {
+                method: 'POST',
+                headers,
+                body: JSON.stringify({
+                    title: title,
+                    price: price,
+                    description: description
+                })
+            });
+
+            if (!res.ok) {
+                const errText = await res.text();
+                throw new Error('Код ' + res.status + ': ' + errText);
+            }
+
+            this.reset();
+            await loadData();
+        } catch (err) {
+            alert('Ошибка публикации: ' + err.message);
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Опубликовать объявление';
+        }
+    });
+
+    async function deleteAd(adId) {
+        if (confirm('Удалить это объявление?')) {
+            await fetch(API_URL + '/rest/v1/ads?id=eq.' + adId, {
+                method: 'DELETE',
+                headers
+            });
+            await loadData();
+        }
+    }
+
+    // --- ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ---
+    function formatTime(isoStr) {
+        const date = new Date(isoStr);
+        const hours = String(date.getHours()).padStart(2, '0');
+        const minutes = String(date.getMinutes()).padStart(2, '0');
+        return hours + ':' + minutes;
+    }
+
+    function formatDateTime(isoStr) {
+        const date = new Date(isoStr);
+        const day = String(date.getDate()).padStart(2, '0');
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        return day + '.' + month + ' в ' + formatTime(isoStr);
     }
 
     function escapeHtml(text) {
